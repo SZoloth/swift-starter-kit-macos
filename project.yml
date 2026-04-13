@@ -1,0 +1,49 @@
+name: StarterApp
+options:
+  bundleIdPrefix: com.samzoloth
+  deploymentTarget:
+    macOS: "14.0"
+  xcodeVersion: "16.0"
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    ENABLE_USER_SCRIPT_SANDBOXING: "YES"
+
+targets:
+  StarterApp:
+    type: application
+    platform: macOS
+    sources:
+      - Sources/App
+    settings:
+      base:
+        INFOPLIST_FILE: Sources/App/Resources/Info.plist
+        PRODUCT_BUNDLE_IDENTIFIER: com.samzoloth.starterapp
+        MARKETING_VERSION: "1.0.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_STRICT_CONCURRENCY: complete
+        CODE_SIGN_ENTITLEMENTS: Sources/App/Resources/StarterApp.entitlements
+        ENABLE_PREVIEWS: YES
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        CODE_SIGN_STYLE: Automatic
+    dependencies:
+      - package: DialKit
+
+  StarterAppTests:
+    type: bundle.unit-test
+    platform: macOS
+    sources:
+      - Tests/AppTests
+    dependencies:
+      - target: StarterApp
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.samzoloth.starterapp.tests
+        GENERATE_INFOPLIST_FILE: YES
+
+packages:
+  DialKit:
+    url: https://github.com/mikelikesdesign/dialkit-ios
+    branch: main

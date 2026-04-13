@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcodegen*)",
+      "Bash(xcodebuild*)",
+      "Bash(./scripts/*)",
+      "Bash(swiftformat*)",
+      "Bash(xcode-build-server*)"
+    ]
+  }
+}
